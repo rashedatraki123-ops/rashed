@@ -1,1 +1,211 @@
-<p>hellow world</p>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RASHED ATRAKI | وب‌سایت شخصی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070811;--blue:#5b8cff;--purple:#a855f7;--white:#f5f5ff}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Vazirmatn',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 20%,#20205a66,transparent 45%),radial-gradient(ellipse at 85% 70%,#44136c44,transparent 40%),#070811}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#08091699;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0c}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--blue)}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{color:#aaa;text-decoration:none;font-size:14px;transition:.3s}
+nav a:hover{color:white;text-shadow:0 0 15px var(--blue)}
+.menu{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 20px 70px;position:relative}
+.hero-content{max-width:900px}
+.tag{display:inline-block;border:1px solid #628cff66;padding:9px 22px;border-radius:40px;color:#9ebaff;background:#628cff10;font-size:13px;margin-bottom:28px;box-shadow:0 0 30px #548cff22}
+.hero h1{font-size:clamp(48px,9vw,105px);font-weight:900;line-height:1.4;letter-spacing:-3px}
+.hero h1 span{background:linear-gradient(100deg,#fff,#6497ff,#c17aff);background-clip:text;color:transparent;filter:drop-shadow(0 0 25px #648bff66)}
+.hero p{color:#999bb4;font-size:17px;line-height:2.3;margin:18px auto 32px;max-width:620px}
+.buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.btn{padding:14px 30px;border-radius:12px;text-decoration:none;font-family:inherit;font-weight:700;transition:.3s}
+.primary{background:linear-gradient(110deg,#527dff,#963cff);color:white;box-shadow:0 5px 35px #694bff55}
+.secondary{border:1px solid #ffffff30;color:white}
+.btn:hover{transform:translateY(-5px);box-shadow:0 10px 35px #775cff66}
+.scroll{position:absolute;bottom:30px;color:#777;font-size:12px;letter-spacing:2px}
+section{padding:110px 9%}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title small{color:#829eff;letter-spacing:3px}
+.section-title h2{font-size:38px;margin-top:12px}
+.section-title h2 span{color:#8c85ff}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-box{border:1px solid #ffffff13;background:linear-gradient(140deg,#15172a,#0b0d19);padding:40px;border-radius:24px;box-shadow:0 20px 80px #0005}
+.about-box h3{font-size:27px;margin-bottom:20px}
+.about-box p{color:#9a9caf;line-height:2.4}
+.visual{height:350px;border-radius:25px;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#292a67,#111126 55%,#090a14);border:1px solid #7771ff44;overflow:hidden}
+.visual:before,.visual:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #758bff77;border-radius:50%;animation:rotate 12s linear infinite}
+.visual:after{width:290px;height:290px;animation-direction:reverse;border-color:#bd75ff55}
+.visual strong{font-size:90px;font-weight:900;background:linear-gradient(120deg,#fff,#649aff,#b56aff);background-clip:text;color:transparent;text-shadow:0 0 50px #6688ff55}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:30px;border:1px solid #ffffff13;background:#ffffff05;border-radius:20px;transition:.4s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#638cff14,transparent);opacity:0;transition:.4s}
+.card:hover{transform:translateY(-9px);border-color:#718eff88;box-shadow:0 15px 45px #4b62ff19}
+.card:hover:before{opacity:1}
+.icon{font-size:32px;margin-bottom:18px}
+.card h3{margin-bottom:12px;font-size:19px}
+.card p{color:#9295aa;line-height:2;font-size:14px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.project{min-height:230px;border-radius:22px;padding:30px;background:linear-gradient(135deg,#161a35,#10101e);border:1px solid #ffffff15;transition:.4s;display:flex;flex-direction:column;justify-content:flex-end}
+.project:hover{transform:scale(1.025);border-color:#7d80ff77}
+.project small{color:#8ca9ff}
+.project h3{font-size:25px;margin:12px 0}
+.project p{color:#999;line-height:2}
+.contact{text-align:center}
+.contact p{color:#999;margin:20px auto 30px;line-height:2}
+.socials{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.socials a{border:1px solid #ffffff22;padding:12px 23px;border-radius:12px;color:white;text-decoration:none;transition:.3s}
+.socials a:hover{background:#526fff33;border-color:#8094ff}
+footer{border-top:1px solid #ffffff12;padding:30px;text-align:center;color:#777;font-size:13px}
+.reveal{opacity:0;transform:translateY(35px);transition:all .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+nav{padding:18px 6%}
+.menu{display:block}
+nav ul{display:none;position:absolute;top:70px;right:5%;left:5%;background:#111326;padding:25px;border-radius:15px;flex-direction:column;text-align:center}
+nav ul.open{display:flex}
+.about{grid-template-columns:1fr}
+.skills{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+.hero h1{font-size:51px}
+.skills,.projects{grid-template-columns:1fr}
+section{padding:80px 6%}
+.section-title h2{font-size:30px}
+.about-box{padding:25px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+ <div class="logo">RASHED<span>.</span></div>
+ <button class="menu" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+ <ul>
+  <li><a href="#home">خانه</a></li>
+  <li><a href="#about">درباره من</a></li>
+  <li><a href="#skills">مهارت‌ها</a></li>
+  <li><a href="#projects">پروژه‌ها</a></li>
+  <li><a href="#contact">ارتباط</a></li>
+ </ul>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">✦ به دنیای من خوش آمدید ✦</div>
+  <h1>من <span>راشد اترکی</span> هستم</h1>
+  <p>اینجا دنیای خلاقیت، ایده‌های بزرگ و تجربه‌های متفاوت است. به دنیای شخصی من خوش آمدید.</p>
+  <div class="buttons">
+   <a href="#about" class="btn primary">بیشتر درباره من ←</a>
+   <a href="#contact" class="btn secondary">ارتباط با من</a>
+  </div>
+ </div>
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</header>
+
+<section id="about">
+ <div class="section-title reveal">
+  <small>WHO AM I</small>
+  <h2>درباره <span>من</span></h2>
+ </div>
+ <div class="about reveal">
+  <div class="about-box">
+   <h3>سلام، من راشد هستم 👋</h3>
+   <p>به وب‌سایت شخصی من خوش آمدید. من به دنیای تکنولوژی، طراحی مدرن، خلاقیت و ساختن تجربه‌های دیجیتال جذاب علاقه دارم. اینجا فضایی برای نمایش ایده‌ها، فعالیت‌ها و مسیر من است.</p>
+  </div>
+  <div class="visual"><strong>RA</strong></div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="section-title reveal">
+  <small>MY WORLD</small>
+  <h2>علاقه‌مندی‌های <span>من</span></h2>
+ </div>
+ <div class="skills">
+  <div class="card reveal"><div class="icon">💻</div><h3>تکنولوژی</h3><p>علاقه به فناوری‌های جدید و دنیای دیجیتال.</p></div>
+  <div class="card reveal"><div class="icon">🎨</div><h3>طراحی خلاقانه</h3><p>ساخت طرح‌های مدرن و تجربه‌های بصری خاص.</p></div>
+  <div class="card reveal"><div class="icon">🚀</div><h3>ایده‌پردازی</h3><p>تبدیل ایده‌های جذاب به پروژه‌های واقعی.</p></div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="section-title reveal">
+  <small>PORTFOLIO</small>
+  <h2>دنیای <span>پروژه‌ها</span></h2>
+ </div>
+ <div class="projects">
+  <div class="project reveal"><small>01 / DIGITAL</small><h3>پروژه‌های دیجیتال</h3><p>ایده‌هایی برای ساخت تجربه‌های متفاوت در فضای دیجیتال.</p></div>
+  <div class="project reveal"><small>02 / CREATIVE</small><h3>خلاقیت و طراحی</h3><p>ترکیب هنر، تکنولوژی و طراحی مدرن.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="section-title reveal">
+  <small>LET'S CONNECT</small>
+  <h2>با من در <span>ارتباط باش</span></h2>
+ </div>
+ <p class="reveal">برای ارتباط، همکاری یا آشنایی بیشتر می‌توانی از راه‌های زیر استفاده کنی.</p>
+ <div class="socials reveal">
+  <a href="#">اینستاگرام</a>
+  <a href="#">تلگرام</a>
+  <a href="mailto:">ایمیل</a>
+ </div>
+</section>
+
+<footer>© 2026 RASHED ATRAKI — ساخته شده با خلاقیت و عشق ❤️</footer>
+
+<script>
+// انیمیشن ظاهر شدن هنگام اسکرول
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ذرات نورانی پس زمینه
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+for(let i=0;i<85;i++){
+ particles.push({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*2+0.5,
+  s:Math.random()*.5+.15,
+  a:Math.random()
+ });
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.y-=p.s;
+  if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(125,155,255,${p.a*.55})`;
+  ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
+
